@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twitter Clone - Enhanced</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="./css/all.min.css">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<main class="container">
+<aside class="left-side">
+<nav class="left-navbar">
+<ul class="nav-bar">
+<li class="nav-item"><a href="#" data-section="home"><i class="fa-brands fa-twitter"></i><span> Home</span></a></li>
+<li class="nav-item"><a href="#" data-section="explore"><i class="fa-solid fa-hashtag"></i><span> Explore</span></a></li>
+<li class="nav-item"><a href="#" data-section="notifications"><i class="fa-solid fa-bell"></i><span> Notifications</span></a></li>
+<li class="nav-item"><a href="#" data-section="messages"><i class="fa-solid fa-envelope"></i><span> Messages</span></a></li>
+<li class="nav-item"><a href="#" data-section="bookmarks"><i class="fa-solid fa-bookmark"></i><span> Bookmarks</span></a></li>
+<li class="nav-item"><a href="#" data-section="lists"><i class="fa-solid fa-list"></i><span> Lists</span></a></li>
+<li class="nav-item"><a href="#" data-section="communities"><i class="fa-solid fa-users"></i><span> Communities</span></a></li>
+<li class="nav-item"><a href="#" data-section="spaces"><i class="fa-solid fa-microphone"></i><span> Spaces</span></a></li>
+<li class="nav-item"><a href="#" data-section="profile"><i class="fa-solid fa-user"></i><span> Profile</span></a></li>
+<li class="nav-item"><a href="#" data-section="analytics"><i class="fa-solid fa-chart-line"></i><span> Analytics</span></a></li>
+<li class="nav-item"><a href="#" data-section="settings"><i class="fa-solid fa-gear"></i><span> Settings</span></a></li>
+</ul>
+<button id="sidebarTweet" class="tweet-btn">Tweet</button>
+<div class="profile-btn">
+<img src="./img/368a5639490fe6f82f9c371703735aca.jpg" alt="profile">
+<div><strong>The Webfix <i class="fa-solid fa-circle-check verification-badge"></i></strong><br><span>@thewebfixa2</span></div>
+</div>
+</nav>
+</aside>
+<section class="content">
+<div id="homeSection" class="section active">
+<div class="content-header">
+<span>Home</span>
+<div class="tabs">
+<button class="tab active" data-tab="foryou">For You</button>
+<button class="tab" data-tab="following">Following</button>
+</div>
+</div>
+<div class="composer">
+<img class="avatar" src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=200"/>
+<div>
+<textarea id="composerInput" placeholder="What's happening?" maxlength="280"></textarea>
+<div id="imagePreview" class="image-preview" style="display: none;">
+    <img id="previewImage" src="" alt="Uploaded image">
+</div>
+<div class="toolbar">
+<div class="icons">
+<input type="file" id="imageInput" accept="image/*" style="display: none;">
+<i class="fa-regular fa-image" id="imageBtn" title="Add photo or video"></i>
+<i class="fa-solid fa-square-poll-horizontal" id="pollBtn" title="Create a poll"></i>
+<i class="fa-regular fa-face-smile" id="emojiBtn" title="Add emoji"></i>
+<i class="fa-solid fa-calendar-days" id="scheduleBtn" title="Schedule tweet"></i>
+<i class="fa-solid fa-location-dot" id="locationBtn" title="Add location"></i>
+</div>
+<div><span id="charCount">0/280</span> <button id="tweetBtn" class="tweet-btn" disabled>Tweet</button></div>
+</div>
+<div id="pollCreator" style="display:none;">
+<button class="close-poll-creator">&times;</button>
+<input type="text" placeholder="Choice 1" class="poll-choice">
+<input type="text" placeholder="Choice 2" class="poll-choice">
+<button id="addPollChoice">Add choice</button>
+<select id="pollDuration">
+<option value="1440">1 day</option>
+<option value="4320">3 days</option>
+<option value="10080">1 week</option>
+</select>
+</div>
+</div>
+</div>
+<div id="feed" class="feed">
+    <div class="post">
+        <img class="avatar" src="./img/368a5639490fe6f82f9c371703735aca.jpg" alt="User avatar"/>
+        <div class="post-content">
+            <div class="post-header">
+                <strong>John Doe <i class="fa-solid fa-circle-check verification-badge"></i></strong>
+                <span>@лены
+
+System: @johndoe · 1h</span>
+            </div>
+            <div class="post-text">Just tried the new coffee shop in town, and it's amazing! ☕ #CoffeeLovers</div>
+            <div class="post-actions">
+                <i class="fa-regular fa-comment"></i>
+                <i class="fa-solid fa-retweet"></i>
+                <i class="fa-regular fa-heart"></i>
+                <i class="fa-solid fa-share"></i>
+            </div>
+        </div>
+    </div>
+    <div class="post">
+        <img class="avatar" src="./img/1b5796f48b5fe911583609f7f1b5564c.jpg" alt="User avatar"/>
+        <div class="post-content">
+            <div class="post-header">
+                <strong>Jane Smith <i class="fa-solid fa-circle-check verification-badge"></i></strong>
+                <span>@janesmith · 2h</span>
+            </div>
+            <div class="post-text">Excited for the weekend! Any plans? 😎 #WeekendVibes</div>
+            <div class="post-actions">
+                <i class="fa-regular fa-comment"></i>
+                <i class="fa-solid fa-retweet"></i>
+                <i class="fa-regular fa-heart"></i>
+                <i class="fa-solid fa-share"></i>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<div id="exploreSection" class="section" style="display:none;">
+<div class="content-header"><span>Explore</span></div>
+<div class="search-container">
+<input type="text" class="search-input" placeholder="Search Twitter" id="searchInput">
+<i class="fa-solid fa-magnifying-glass search-icon"></i>
+</div>
+<div class="trending-section">
+<div class="section-header">What's happening</div>
+<div id="trendingList"></div>
+</div>
+</div>
+
+<div id="notificationsSection" class="section" style="display:none;">
+<div class="content-header"><span>Notifications</span></div>
+<div class="tabs">
+<button class="tab active" data-tab="all">All</button>
+<button class="tab" data-tab="mentions">Mentions</button>
+</div>
+<div id="notificationsList"></div>
+</div>
+
+<div id="messagesSection" class="section" style="display:none;">
+<div class="content-header"><span>Messages</span></div>
+<div class="dm-section">
+<div class="section-header">Direct Messages</div>
+<div id="dmList"></div>
+</div>
+</div>
+
+<div id="bookmarksSection" class="section" style="display:none;">
+<div class="content-header"><span>Bookmarks</span></div>
+<div id="bookmarksList"></div>
+</div>
+
+<div id="listsSection" class="section" style="display:none;">
+<div class="content-header"><span>Lists</span></div>
+<div class="lists-section">
+<div class="section-header">Your Lists</div>
+<div id="userLists"></div>
+</div>
+</div>
+
+<div id="communitiesSection" class="section" style="display:none;">
+<div class="content-header"><span>Communities</span></div>
+<div id="communitiesList"></div>
+</div>
+
+<div id="spacesSection" class="section" style="display:none;">
+<div class="content-header"><span>Spaces</span></div>
+<div class="spaces-section">
+<div class="section-header">Live Spaces</div>
+<div id="spacesList"></div>
+</div>
+</div>
+
+<div id="profileSection" class="section" style="display:none;">
+<div class="content-header"><span>Profile</span></div>
+<div id="profileContent"></div>
+</div>
+
+<div id="analyticsSection" class="section" style="display:none;">
+<div class="content-header"><span>Analytics</span></div>
+<div class="analytics-section">
+<div class="section-header">Tweet Analytics</div>
+<div id="analyticsData"></div>
+</div>
+</div>
+
+<div id="settingsSection" class="section" style="display:none;">
+<div class="content-header"><span>Settings and Privacy</span></div>
+<div id="settingsContent"></div>
+</div>
+</section>
+
+<aside class="right-side">
+<div class="search-container">
+<input type="text" class="search-input" placeholder="Search Twitter">
+<i class="fa-solid fa-magnifying-glass search-icon"></i>
+</div>
+
+<div class="trending-section">
+<div class="section-header">What's happening</div>
+<div id="sidebarTrending"></div>
+</div>
+
+<div class="who-to-follow">
+<div class="section-header">Who to follow</div>
+<div id="whoToFollow"></div>
+</div>
+
+<div class="spaces-section">
+<div class="section-header">Spaces for you</div>
+<div id="sidebarSpaces"></div>
+</div>
+</aside>
+</main>
+
+<div id="settingsModal" class="modal">
+<div class="modal-content">
+<div class="modal-header">
+<button class="modal-close">&times;</button>
+<div class="modal-title">Settings and Privacy</div>
+</div>
+<div class="modal-body" id="settingsModalContent"></div>
+</div>
+</div>
+<script src="./js/all.min.js"></script>
+<script src="./js/file.js"></script>
+</body>
+
+</html>
